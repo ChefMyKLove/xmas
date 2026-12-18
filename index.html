@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageai">
+<title>Family Christmas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="scene" id="scene">
+  <!-- Placeholder tree. Swap for <img src="images/tree.jpg"> and adjust HOT in script.js. -->
+  <svg id="tree" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <polygon points="50,6 72,38 28,38" fill="#0f6b3a"/>
+    <polygon points="50,22 80,58 20,58" fill="#127a43"/>
+    <polygon points="50,40 88,76 12,76" fill="#168a4c"/>
+    <rect x="46" y="76" width="8" height="8" fill="#6b3f1d"/>
+    <polygon points="50,1 51.6,5 56,5.2 52.5,8 53.8,12 50,9.6 46.2,12 47.5,8 44,5.2 48.4,5" fill="#f2c14e"/>
+    <g fill="#f2c14e"><circle cx="45" cy="30" r="1.6"/><circle cx="56" cy="46" r="1.6"/><circle cx="38" cy="58" r="1.6"/><circle cx="64" cy="64" r="1.6"/><circle cx="48" cy="68" r="1.6"/></g>
+    <g fill="#e0283f"><circle cx="54" cy="29" r="1.6"/><circle cx="43" cy="47" r="1.6"/><circle cx="60" cy="56" r="1.6"/><circle cx="32" cy="68" r="1.6"/><circle cx="70" cy="70" r="1.6"/></g>
+  </svg>
+  <p class="title">Family Christmas</p>
+  <p class="sub">Find your present</p>
+</main>
+
+<dialog id="gate">
+  <form id="form" autocomplete="off">
+    <h2 id="who-label"></h2>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" maxlength="64" autocomplete="current-password" required>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="msg" role="alert"></p>
+    <div class="row">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" id="go" disabled>Open</button>
+    </div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
