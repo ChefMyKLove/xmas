@@ -1,7 +1,7 @@
 import { scryptSync, timingSafeEqual, createHmac } from 'node:crypto';
 
 // Add a name here AND in script.js when a new person joins; set PW_HASH_<NAME> in Vercel.
-const PEOPLE = ['tanis', 'maisie', 'soma', 'osha', 'viridian', 'joe', 'basie'];
+const PEOPLE = ['tanis', 'maisie', 'soma', 'osha', 'viridian', 'joe', 'basie', 'papa'];
 const MAX_AGE = 60 * 60 * 24 * 14; // stay unlocked for 14 days
 
 const json = (body, status = 200, headers = {}) =>
