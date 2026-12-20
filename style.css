@@ -43,10 +43,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; color: #fff; font-family
 
 @media (prefers-reduced-motion: reduce) { .snow { animation: none; transform: translateY(var(--y)); } .gift, .tag { transition: none; } }
 
-/* Phones held upright: the 160vh-wide scene is wider than the screen and cuts off the presents. Zoom out so the whole tree
-   and every present fit across, sit the scene at the bottom, and always show whose present is whose (there is no hover on touch). */
+/* Phones held upright: the scene keeps its full size (it is wider than the screen) and you swipe sideways to see the window,
+   the title and all the presents. Names always show on touch because there is no hover. */
 @media (max-aspect-ratio: 1/1) {
-  .scene { width: 250vw; top: auto; bottom: 0; transform: translate(-59%, 0); }
+  html { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  body { overflow: visible; width: 160vh; }
+  .scene { position: relative; left: 0; top: 0; transform: none; width: 160vh; }
 }
 @media (hover: none) {
   .tag { opacity: 1; transform: translate(-50%, 2px); font-size: 9px; padding: .1em .55em; }

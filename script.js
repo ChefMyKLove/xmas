@@ -75,6 +75,10 @@ for (let i = 0; i < 70; i++) {
   field.append(e);
 }
 
+// upright phone: the scene is wider than the screen, so start with the tree and presents in view (swipe sideways for the rest)
+function centreOnPresents() { const el = document.scrollingElement; if (el.scrollWidth > innerWidth) el.scrollLeft = el.scrollWidth * 0.58 - innerWidth / 2; }
+centreOnPresents(); addEventListener('load', centreOnPresents);
+
 // bounced here from a person's page: open their prompt
 const want = new URLSearchParams(location.search).get('for');
 const hit = GIFTS.find(p => p.who === want && !SOON.includes(p.who));
