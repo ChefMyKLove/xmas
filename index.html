@@ -16,10 +16,13 @@
     <img src="images/window-frame.webp" alt="">
   </div>
   <div class="glow" aria-hidden="true"></div>
-  <img class="tree" src="images/tree.webp" alt="A decorated Christmas tree">
+  <div class="treebox" id="treebox"><img src="images/tree.webp" alt="A Christmas tree with only a cranberry and popcorn garland. Your ornament will hang here."><img class="topper" src="images/topper.webp" alt="The family's handmade tree topper"></div>
   <p class="title">Family Christmas</p>
   <p class="sub">Find your present</p>
 </main>
+<aside class="note" id="note" aria-live="polite"></aside>
+<div class="placing" id="placing" hidden><span>Drag your ornament to where you like it on the tree.</span> <button type="button" id="placed">Done</button></div>
+
 
 <dialog id="gate">
   <form id="form" autocomplete="off">
@@ -34,6 +37,9 @@
     </div>
   </form>
 </dialog>
+<dialog id="need"><p id="need-msg"></p><div class="row"><button type="button" id="need-no">Not now</button><button type="button" id="need-go">Make my ornament</button></div></dialog>
+<dialog id="studio"></dialog>
+<script src="studio.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
