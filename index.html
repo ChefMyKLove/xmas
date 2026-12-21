@@ -17,8 +17,33 @@
   </div>
   <div class="glow" aria-hidden="true"></div>
   <div class="treebox" id="treebox"><img src="images/tree.webp" alt="A Christmas tree with only a cranberry and popcorn garland. Your ornament will hang here."><img class="topper" src="images/topper.webp" alt="The family's handmade tree topper"></div>
+  <div class="radio" id="radio">
+    <button type="button" class="rbtn" id="rbtn" aria-pressed="false" aria-label="Turn the radio on">
+      <img src="images/hifi.webp" alt="" width="1000" height="639">
+      <svg viewBox="0 0 1000 639" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="hk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".6" stop-color="#c9a24a"/><stop offset="1" stop-color="#7d5f22"/></radialGradient></defs>
+        <!-- tuning dial set into the left door -->
+        <rect x="341" y="114" width="138" height="62" rx="6" fill="#120a05" stroke="#c9a24a" stroke-width="3"/>
+        <rect id="rdial" x="346" y="119" width="128" height="52" rx="4" fill="#2a2008"/>
+        <g stroke="#e8c777" stroke-width="1.5" opacity=".85"><path d="M358 124V136M371 124V132M384 124V136M397 124V132M410 124V136M423 124V132M436 124V136M449 124V132M462 124V136"/></g>
+        <text x="410" y="161" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#e8c777" opacity=".9" letter-spacing="2">FM · AM</text>
+        <line id="rneedle" x1="380" y1="121" x2="380" y2="150" stroke="#ff5a3c" stroke-width="2"/>
+        <!-- knobs and pilot lamp on the right door -->
+        <circle cx="598" cy="138" r="14" fill="url(#hk)" stroke="#3b2110" stroke-width="1.5"/><path d="M598 128V136" stroke="#3b2110" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="643" cy="138" r="14" fill="url(#hk)" stroke="#3b2110" stroke-width="1.5"/><path d="M643 128V136" stroke="#3b2110" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="688" cy="138" r="14" fill="url(#hk)" stroke="#3b2110" stroke-width="1.5"/><path d="M688 128V136" stroke="#3b2110" stroke-width="3" stroke-linecap="round"/>
+        <circle id="rlamp" cx="643" cy="167" r="5" fill="#4a2a13" stroke="#c9a24a" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <div class="rctl" id="rctl" hidden>
+      <div class="rbtns"><button type="button" id="rprev" aria-label="Previous song">&#9198;</button><button type="button" id="rshuffle" aria-pressed="true" aria-label="Shuffle">&#128256; Shuffle</button><button type="button" id="rstation" aria-label="Change station">Station</button><button type="button" id="rnext" aria-label="Next song">&#9197;</button></div>
+      <p class="rnow" id="rnow" role="status"></p>
+      <p class="rcredit" id="rcredit"></p>
+    </div>
+  </div>
   <p class="title">Family Christmas</p>
   <p class="sub">Find your present</p>
+  <p class="photo-credit">Hi-fi photo: Steve Shook, <a href="https://commons.wikimedia.org/w/index.php?curid=164150196" target="_blank" rel="noopener noreferrer">Sparton &ldquo;Wellesley&rdquo; console, c. 1965</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, cut out and recoloured.</p>
 </main>
 <aside class="note" id="note" aria-live="polite"></aside>
 <div class="placing" id="placing" hidden><span>Drag your ornament to where you like it on the tree.</span> <button type="button" id="placed">Done</button></div>
@@ -41,5 +66,6 @@
 <dialog id="studio"></dialog>
 <script src="studio.js"></script>
 <script src="script.js"></script>
+<script src="radio.js"></script>
 </body>
 </html>

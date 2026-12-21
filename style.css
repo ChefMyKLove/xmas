@@ -90,3 +90,26 @@ html, body { margin: 0; height: 100%; overflow: hidden; color: #fff; font-family
 .st-final { justify-content: flex-end; margin-top: 12px; }
 .st-final .go { background: #2f8a4f; font-weight: 700; padding: 10px 18px; }
 .st-wrap button:focus-visible, .st-wrap input:focus-visible, .st-file:focus-within { outline: 2px solid #ffd23f; }
+
+/* the hi-fi, under the window; click it to play (radio.js) */
+.radio { position: absolute; left: 6.5%; top: 56%; width: 29%; z-index: 6; }
+.rbtn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 12px 12px #000b); transition: transform .2s; }
+.rbtn:hover { transform: translateY(-1%); }
+.rbtn:focus-visible { outline: 3px solid #ffd23f; outline-offset: 6px; border-radius: 12px; }
+.rbtn img { display: block; width: 100%; height: auto; filter: brightness(.88) saturate(.92); }
+.rbtn svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.radio.on #rdial { fill: #ffbe4d; filter: drop-shadow(0 0 8px #ffbe4d); }
+.radio.on #rlamp { fill: #ff7a3c; }
+.radio.on #rneedle { animation: tune 7s ease-in-out infinite alternate; }
+@keyframes tune { from { transform: translateX(-12px); } to { transform: translateX(52px); } }
+.rctl { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 8px; text-align: center; display: flex; flex-direction: column; }
+.rbtns { display: flex; gap: .4rem; justify-content: center; }
+.rbtns button { padding: .35rem .8rem; border: 0; border-radius: 99px; font: 600 clamp(11px, 1.1vw, 16px) system-ui, sans-serif; cursor: pointer; background: #4a2e1b; color: #fff7e8; }
+.rbtns button:hover { background: #6b4a2f; }
+.rbtns button[aria-pressed="true"] { background: #c8102e; }
+.rnow { margin: .4rem 0 0; font-size: clamp(11px, 1.1vw, 15px); color: #fff7e8; text-shadow: 0 2px 6px #000; }
+.rcredit { margin: .15rem 0 0; font-size: clamp(9px, .85vw, 12px); color: #ffe3a3; opacity: .85; text-shadow: 0 2px 6px #000; }
+.rcredit a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .radio.on #rneedle { animation: none; } .rbtn { transition: none; } }
+.photo-credit { position: absolute; left: 6.5%; top: 86%; margin: 0; max-width: 29%; font-size: clamp(8px, .75vw, 11px); line-height: 1.35; color: #fff7e8; opacity: .6; z-index: 6; }
+.photo-credit a { color: inherit; }
