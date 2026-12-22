@@ -17,7 +17,7 @@ const GIFTS = [
   { who: 'soma', name: 'Soma', img: 'P16', x: 60.71, y: 77.78, h: 9.09, z: 878 },
   { who: 'luna', name: 'Luna', img: 'P8', x: 69.44, y: 77.78, h: 9.09, z: 878 },
 ];
-const SOON = ['luna'];
+const SOON = [];
 
 // ---- the shared room: everyone hangs ornaments and strings garlands anywhere in the splash room (tree, window, radio, walls) (saved by /api/tree). Hanging an ornament unlocks the presents. ----
 // This browser's token proves which items are yours; it never leaves here except to be checked (hashed) by the server.
