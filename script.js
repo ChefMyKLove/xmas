@@ -185,7 +185,7 @@ form.addEventListener('submit', async e => {
     });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) { location.href = d.url + '?gift=' + encodeURIComponent(current.img); return; }
-    msg.textContent = r.status === 401 ? "That's not the right password." : 'Something went wrong. Try again.';
+    msg.textContent = d.early ? 'Presents open on Christmas morning! You can keep decorating until then.' : r.status === 401 ? "That's not the right password." : 'Something went wrong. Try again.';
   } catch { msg.textContent = 'Something went wrong. Try again.'; }
   go.disabled = false; pw.select();
 });

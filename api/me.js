@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 
 // Who is signed in on this browser? Returns the names whose family cookies are valid. Used by the splash page for Basie's place,
 // which needs any signed-in family member rather than a password of its own.
-const PEOPLE = ['tanis', 'maisie', 'soma', 'osha', 'viridian', 'joe', 'basie', 'papa'];
+const PEOPLE = ['tanis', 'maisie', 'soma', 'osha', 'viridian', 'joe', 'basie', 'papa', 'luna'];
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 export default {
@@ -13,6 +13,6 @@ export default {
       const [exp, sig] = m[1].split('.');
       if (Number(exp) > Date.now() / 1000 && sig === createHmac('sha256', process.env.FAM_SECRET).update(`${w}.${exp}`).digest('base64url')) out.push(w);
     }
-    return json({ people: out });
+    return json({ people: out, opens: Date.parse(process.env.XMAS_OPEN || '2026-12-25T14:00:00Z') });
   },
 };
