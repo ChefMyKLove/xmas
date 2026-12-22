@@ -16,7 +16,7 @@
     <img src="images/window-frame.webp" alt="">
   </div>
   <div class="glow" aria-hidden="true"></div>
-  <div class="treebox" id="treebox"><img src="images/tree.webp" alt="A Christmas tree with only a cranberry and popcorn garland. Your ornament will hang here."><img class="topper" src="images/topper.webp" alt="The family's handmade tree topper"></div>
+  <div class="treebox" id="treebox"><img src="images/tree.webp" alt="A Christmas tree with only a cranberry and popcorn garland. Hang things on me, or anywhere in the room."><img class="topper" src="images/topper.webp" alt="The family's handmade tree topper"></div>
   <div class="radio" id="radio">
     <button type="button" class="rbtn" id="rbtn" aria-pressed="false" aria-label="Turn the radio on">
       <img src="images/hifi.webp" alt="" width="1000" height="639">
@@ -63,6 +63,7 @@
   </form>
 </dialog>
 <dialog id="need"><p id="need-msg"></p><div class="row"><button type="button" id="need-no">Not now</button><button type="button" id="need-go">Make my ornament</button></div></dialog>
+<dialog id="garl"><p>Pick a garland to string up.</p><div id="garl-list" class="row"></div><div class="row"><button type="button" onclick="this.closest('dialog').close()">Not now</button></div></dialog>
 <dialog id="studio"></dialog>
 <script src="studio.js"></script>
 <script src="script.js"></script>
