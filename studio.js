@@ -74,7 +74,7 @@ function build() {
 const reset = () => { S.shape = 'ball'; S.fill = '#c8102e'; S.ready = null; S.undo = []; S.tool = 'paint'; pg.clearRect(0, 0, W, H); };
 function openStudio(onSave) {
   const d = $('#studio'); reset(); build(); silhouette(); render(); d.showModal();
-  $('#st-save').onclick = () => { render(); const c = document.createElement('canvas'); c.width = 270; c.height = Math.round(270 * H / W); c.getContext('2d').drawImage(out, 0, 0, c.width, c.height); const img = c.toDataURL('image/webp', 0.86); d.close(); onSave(img, c.width / c.height); };
+  $('#st-save').onclick = () => { render(); let c, img; for (const w of [270, 220, 180, 150, 120]) { c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * H / W); c.getContext('2d').drawImage(out, 0, 0, c.width, c.height); img = c.toDataURL('image/webp', 0.86); if (!img.startsWith('data:image/webp')) img = c.toDataURL('image/png'); /* iOS Safari cannot encode webp: it hands back PNG, so shrink until it fits the server cap */ if (img.length <= 85000) break; } d.close(); onSave(img, c.width / c.height); };
 }
 window.XmasStudio = { open: openStudio };
 })();

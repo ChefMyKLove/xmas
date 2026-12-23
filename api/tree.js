@@ -22,7 +22,7 @@ function clean(it) { // returns a safe item or null
   if (!it || typeof it !== 'object') return null;
   if (it.kind === 'orn') {
     const x = num(it.x, 1, 99), y = num(it.y, 1, 99), ratio = num(it.ratio, 0.4, 2.5);
-    if (x == null || y == null || ratio == null || typeof it.img !== 'string' || it.img.length > MAX_IMG || !/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(it.img)) return null;
+    if (x == null || y == null || ratio == null || typeof it.img !== 'string' || it.img.length > MAX_IMG || !/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(it.img)) return null;
     return { kind: 'orn', img: it.img, ratio, x, y };
   }
   if (it.kind === 'garland') {
