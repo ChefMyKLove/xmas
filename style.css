@@ -55,7 +55,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; color: #fff; font-family
 @media (max-aspect-ratio: 1/1) {
   html { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
   body { overflow: visible; width: 160vh; }
-  .scene { position: relative; left: 0; top: 0; transform: none; width: 160vh; }
+  .scene { position: relative; left: 0; top: 0; transform: none; width: 160vh; isolation: isolate; /* keeps the gifts' z-index inside the scene, under the Done bar and note */ }
 }
 @media (hover: none) {
   .tag { opacity: 1; transform: translate(-50%, 2px); font-size: 9px; padding: .1em .55em; }
@@ -67,7 +67,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; color: #fff; font-family
 .note button, #need button, #garl button, .placing button { all: unset; cursor: pointer; padding: 9px 16px; border-radius: 10px; background: #c8102e; color: #fff; font-weight: 700; }
 .note button.ghost, #need .row button:first-child, #garl .row:last-child button { background: #ffffff22; font-weight: 400; }
 .note button:focus-visible, #need button:focus-visible, #garl button:focus-visible, .placing button:focus-visible { outline: 2px solid #ffd23f; }
-.placing { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: #101a38f2; padding: 10px 16px; border-radius: 14px; border: 1px solid #ffffff33; }
+.placing { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); display: flex; gap: 12px; align-items: center; background: #101a38f2; padding: 10px 16px; border-radius: 14px; border: 1px solid #ffffff33; }
 .placing[hidden] { display: none; }
 #need, #garl { border: 1px solid #ffffff44; border-radius: 16px; background: #14203f; color: #fff; padding: 20px; max-width: min(420px, 92vw); }
 #need::backdrop, #garl::backdrop, #studio::backdrop { background: #000a; }
